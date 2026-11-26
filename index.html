@@ -826,7 +826,10 @@
         </div>
       </div>
       <div class="fade-in">
-        <form id="contatoForm" onsubmit="handleFormSubmit(event)" novalidate>
+        <form id="contatoForm" action="https://formspree.io/f/mgakqnjz" method="POST" novalidate>
+          <input type="hidden" name="_replyto" value="ricardo.rlima@dataprev.gov.br" />
+          <input type="hidden" name="_subject" value="[CIPA DATAPREV] Nova mensagem recebida pelo portal" />
+          <input type="hidden" name="_language" value="pt" />
           <div class="form-row">
             <div class="form-group">
               <label for="nome">Nome completo *</label>
@@ -865,6 +868,7 @@
             <label for="anonimo" style="margin:0;font-weight:400;font-size:0.85rem;cursor:pointer">Enviar de forma anônima (seus dados não serão registrados)</label>
           </div>
           <button type="submit" class="btn-submit">📨 Enviar Mensagem</button>
+          <p style="font-size:0.75rem;color:var(--text-muted);margin-top:10px;text-align:center">🔒 Suas informações são enviadas com segurança para a equipe da CIPA.</p>
         </form>
       </div>
     </div>
