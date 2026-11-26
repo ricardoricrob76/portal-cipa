@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CIPA DATAPREV – Portal de Segurança e Saúde no Trabalho</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .nr-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; margin-bottom: 50px; }
+    .nr-item { background: var(--card); border-radius: 10px; padding: 16px; box-shadow: 0 2px 6px rgba(0,0,0,0.06); border-top: 3px solid var(--secondary); }
+    .nr-item .nr-code { font-size: 11px; font-weight: 700; color: var(--accent); text-transform: uppercase; letter-spacing: 1px; }
+    .nr-item h4 { font-size: 14px; font-weight: 700; color: var(--primary); margin: 4px 0; }
+    .nr-item p { font-size: 12px; color: var(--muted); }
+    .alert-banner { background: #fff3cd; border: 1px solid #ffc107; border-radius: 10px; padding: 14px 20px; margin-bottom: 30px; display: flex; align-items: center; gap: 12px; font-size: 14px; }
+    .contacts-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-bottom: 50px; }
+    .contact-card { background: var(--card); border-radius: 10px; padding: 20px; box-shadow: 0 2px 6px rgba(0,0,0,0.06); text-align: center; }
+    .contact-card .icon { font-size: 28px; margin-bottom: 10px; }
+    .contact-card h4 { font-size: 14px; font-weight: 700; color: var(--primary); margin-bottom: 4px; }
+    .contact-card p { font-size: 13px; color: var(--muted); }
+    .contact-card a { color: var(--secondary); font-weight: 600; text-decoration: none; }
+  </style>
+</head>
+<body>
+
+<header class="portal-header">
+  <div class="portal-topbar">
+    <div class="portal-logo">
+      <div style="width:48px;height:48px;background:white;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:24px;">🛡️</div>
+      <div class="portal-logo-text">
+        <h1>CIPA DATAPREV</h1>
+        <p>Comissão Interna de Prevenção de Acidentes</p>
+      </div>
+    </div>
+    <div style="font-size:13px;opacity:0.8;">Gestão 2024–2025 · Biênio Atual</div>
+  </div>
+  <nav class="portal-nav">
+    <a href="index.html" class="active">Início</a>
+    <a href="#sobre">Sobre a CIPA</a>
+    <a href="#normas">Normas</a>
+    <a href="#saude-mental">Saúde Mental</a>
+    <a href="#contato">Contato</a>
+    <a href="jogo.html" style="color:#ffd700;border-bottom-color:#ffd700;">🎮 Jogo Educacional</a>
+  </nav>
+  <div class="portal-hero">
+    <h2>Segurança é Responsabilidade de Todos</h2>
+    <p>A CIPA da DATAPREV trabalha para garantir um ambiente de trabalho seguro, saudável e humanizado para todos os colaboradores.</p>
+    <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;">
+      <a href="jogo.html" class="btn btn-primary">🎮 Jogar Agora</a>
+      <a href="#sobre" class="btn btn-outline">Saiba Mais</a>
+    </div>
+  </div>
+</header>
+
+<main class="portal-content">
+
+  <div class="alert-banner">
+    <span style="font-size:20px;">📢</span>
+    <div><strong>SIPAT 2025:</strong> Semana Interna de Prevenção de Acidentes do Trabalho — Em breve! Fique atento às comunicações internas.</div>
+  </div>
+
+  <!-- CTA Jogo -->
+  <div class="game-cta" id="sobre">
+    <div class="game-cta-text">
+      <h3>🎮 Jogo Educacional CIPA</h3>
+      <p>Aprenda sobre segurança e saúde no trabalho de forma interativa! Complete missões, ganhe pontos e conquiste badges em 5 estágios temáticos.</p>
+      <div class="game-cta-badges">
+        <span>🛡️ NR-5 CIPA</span>
+        <span>⚗️ NR-9 Riscos</span>
+        <span>💺 NR-17 Ergonomia</span>
+        <span>🧠 Saúde Mental</span>
+        <span>⭐ Desafio Final</span>
+      </div>
+    </div>
+    <div style="text-align:center;flex-shrink:0;">
+      <div style="font-size:64px;margin-bottom:16px;">🏆</div>
+      <a href="jogo.html" class="btn btn-primary" style="font-size:16px;padding:14px 32px;">Iniciar Jogo</a>
+    </div>
+  </div>
+
+  <!-- Cards informativos -->
+  <h2 class="section-title">Pilares da CIPA</h2>
+  <div class="cards-grid">
+    <div class="info-card">
+      <div class="card-icon">🔍</div>
+      <h3>Prevenção de Acidentes</h3>
+      <p>Identificação e eliminação de riscos antes que causem danos. Inspeções periódicas e análise de incidentes.</p>
+    </div>
+    <div class="info-card" style="border-left-color:#9b59b6;">
+      <div class="card-icon">💺</div>
+      <h3>Ergonomia</h3>
+      <p>Adequação do ambiente de trabalho ao colaborador, prevenindo LER/DORT e promovendo conforto e produtividade.</p>
+    </div>
+    <div class="info-card" style="border-left-color:#e67e22;">
+      <div class="card-icon">🧠</div>
+      <h3>Saúde Mental</h3>
+      <p>Combate ao Burnout, assédio moral e estresse ocupacional. Promoção do bem-estar psicológico no trabalho.</p>
+    </div>
+    <div class="info-card" style="border-left-color:#2ecc71;">
+      <div class="card-icon">📋</div>
+      <h3>Conformidade Legal</h3>
+      <p>Cumprimento das Normas Regulamentadoras do MTE, garantindo direitos e deveres de empregados e empregadores.</p>
+    </div>
+  </div>
+
+  <!-- Normas -->
+  <h2 class="section-title" id="normas">Normas Regulamentadoras</h2>
+  <div class="nr-grid">
+    <div class="nr-item">
+      <div class="nr-code">NR-5</div>
+      <h4>CIPA</h4>
+      <p>Comissão Interna de Prevenção de Acidentes e Assédio</p>
+    </div>
+    <div class="nr-item">
+      <div class="nr-code">NR-6</div>
+      <h4>EPI</h4>
+      <p>Equipamentos de Proteção Individual obrigatórios</p>
+    </div>
+    <div class="nr-item">
+      <div class="nr-code">NR-9</div>
+      <h4>PPRA</h4>
+      <p>Programa de Prevenção de Riscos Ambientais</p>
+    </div>
+    <div class="nr-item">
+      <div class="nr-code">NR-17</div>
+      <h4>Ergonomia</h4>
+      <p>Adaptação das condições de trabalho ao trabalhador</p>
+    </div>
+    <div class="nr-item">
+      <div class="nr-code">NR-23</div>
+      <h4>Incêndios</h4>
+      <p>Proteção contra incêndios e emergências</p>
+    </div>
+    <div class="nr-item">
+      <div class="nr-code">NR-7</div>
+      <h4>PCMSO</h4>
+      <p>Programa de Controle Médico de Saúde Ocupacional</p>
+    </div>
+  </div>
+
+  <!-- Saúde Mental -->
+  <h2 class="section-title" id="saude-mental">Saúde Mental no Trabalho</h2>
+  <div class="cards-grid" style="margin-bottom:50px;">
+    <div class="info-card" style="border-left-color:#e74c3c;">
+      <div class="card-icon">🚨</div>
+      <h3>Burnout (CID-11)</h3>
+      <p>Reconhecido pela OMS como doença ocupacional. Sinais: exaustão extrema, cinismo e queda de desempenho.</p>
+    </div>
+    <div class="info-card" style="border-left-color:#e67e22;">
+      <div class="card-icon">🚫</div>
+      <h3>Assédio Moral e Sexual</h3>
+      <p>Tolerância zero. Denuncie pelo canal de ética ou diretamente à CIPA. Sigilo garantido.</p>
+    </div>
+    <div class="info-card" style="border-left-color:#3498db;">
+      <div class="card-icon">🌱</div>
+      <h3>Programa de Apoio</h3>
+      <p>Atendimento psicológico, grupos de apoio e ações de qualidade de vida disponíveis para todos.</p>
+    </div>
+    <div class="info-card" style="border-left-color:#2ecc71;">
+      <div class="card-icon">⚖️</div>
+      <h3>Equilíbrio Vida-Trabalho</h3>
+      <p>Respeito aos limites de jornada, direito à desconexão e promoção de pausas saudáveis.</p>
+    </div>
+  </div>
+
+  <!-- Contatos -->
+  <h2 class="section-title" id="contato">Fale com a CIPA</h2>
+  <div class="contacts-grid">
+    <div class="contact-card">
+      <div class="icon">📧</div>
+      <h4>E-mail</h4>
+      <p><a href="mailto:cipa@dataprev.gov.br">cipa@dataprev.gov.br</a></p>
+    </div>
+    <div class="contact-card">
+      <div class="icon">🔒</div>
+      <h4>Canal de Ética</h4>
+      <p>Denúncias anônimas e sigilosas</p>
+      <p><a href="#">Acessar Canal</a></p>
+    </div>
+    <div class="contact-card">
+      <div class="icon">📞</div>
+      <h4>Ramal Interno</h4>
+      <p>Seg–Sex, 8h–17h</p>
+      <p><strong>Ramal 1234</strong></p>
+    </div>
+    <div class="contact-card">
+      <div class="icon">📍</div>
+      <h4>Sede</h4>
+      <p>DATAPREV – Setor de Autarquias Sul</p>
+      <p>Brasília – DF</p>
+    </div>
+  </div>
+
+</main>
+
+<footer class="portal-footer">
+  <p>© 2025 CIPA DATAPREV · Gestão 2024–2025 · Todos os direitos reservados</p>
+  <p style="margin-top:6px;">Dúvidas? <a href="mailto:cipa@dataprev.gov.br" style="color:#7ec8e3;">cipa@dataprev.gov.br</a></p>
+</footer>
+
+</body>
+</html>

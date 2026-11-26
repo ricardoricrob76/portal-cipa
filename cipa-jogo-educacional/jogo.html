@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jogo CIPA DATAPREV – Missões de Segurança</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="game-app">
+
+  <header class="game-header">
+    <div class="game-header-left">
+      <span style="font-size:24px;">🛡️</span>
+      <div>
+        <h1>CIPA DATAPREV</h1>
+        <span>Jogo Educacional de Segurança</span>
+      </div>
+    </div>
+    <div class="game-stats">
+      <div class="stat-item lives" id="hud-lives">❤️ 3</div>
+      <div class="stat-item points-display" id="hud-points">⭐ 0 XP</div>
+      <a href="index.html" class="btn btn-outline" style="padding:6px 14px;font-size:13px;">← Portal</a>
+    </div>
+  </header>
+
+  <main class="game-main">
+
+    <!-- TELA: Boas-vindas -->
+    <div id="screen-welcome" class="screen active">
+      <div class="welcome-card">
+        <div class="game-logo">🛡️</div>
+        <h2>Missões de Segurança CIPA</h2>
+        <p class="subtitle">Complete 5 estágios temáticos, ganhe XP e conquiste badges de especialista em segurança e saúde no trabalho.</p>
+        <div class="name-input-group">
+          <input type="text" id="player-name-input" placeholder="Seu nome completo" maxlength="40">
+          <button class="btn btn-primary" onclick="startGame()">Começar 🚀</button>
+        </div>
+        <div class="levels-preview">
+          <span class="level-chip" style="background:#2ecc71;">🛡️ NR-5 CIPA</span>
+          <span class="level-chip" style="background:#3498db;">⚗️ Riscos</span>
+          <span class="level-chip" style="background:#9b59b6;">💺 Ergonomia</span>
+          <span class="level-chip" style="background:#e67e22;">🧠 Saúde Mental</span>
+          <span class="level-chip" style="background:#e74c3c;">⭐ Mestre CIPA</span>
+        </div>
+        <p style="margin-top:20px;font-size:13px;color:var(--muted);">3 vidas · 15 missões · Conquiste todos os badges</p>
+      </div>
+    </div>
+
+    <!-- TELA: Mapa de Níveis -->
+    <div id="screen-map" class="screen">
+      <div class="map-header">
+        <div class="player-info">
+          <h3 id="map-player-name">Colaborador</h3>
+          <p id="map-player-level">Nível 1 · Recruta da Segurança</p>
+        </div>
+        <div class="progress-bar-wrap">
+          <div class="progress-label">
+            <span>Progresso Geral</span>
+            <span id="map-progress-pct">0%</span>
+          </div>
+          <div class="progress-bar">
+            <div class="progress-fill" id="map-progress-fill" style="width:0%"></div>
+          </div>
+        </div>
+        <div style="text-align:right;">
+          <div style="font-size:20px;font-weight:800;color:var(--accent);" id="map-points">0 XP</div>
+          <div style="font-size:12px;color:var(--muted);" id="map-lives">❤️❤️❤️</div>
+        </div>
+      </div>
+      <div class="levels-map" id="levels-map"></div>
+    </div>
+
+    <!-- TELA: Missão -->
+    <div id="screen-mission" class="screen">
+      <div class="mission-header">
+        <div class="mission-breadcrumb">
+          <span id="mission-level-name">Nível 1</span> ›
+          <strong id="mission-title">Missão</strong>
+        </div>
+        <div class="mission-progress" id="mission-progress-dots"></div>
+      </div>
+      <div class="mission-card">
+        <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;">
+          <span class="mission-type-badge" id="mission-type-badge">📝 Quiz</span>
+          <span class="mission-xp" id="mission-xp-badge">+100 XP</span>
+        </div>
+        <p class="mission-question" id="mission-question">Pergunta aqui</p>
+        <div class="options-grid" id="options-grid"></div>
+        <div class="feedback-box" id="feedback-box">
+          <span class="feedback-icon" id="feedback-icon">✅</span>
+          <div id="feedback-text"></div>
+        </div>
+        <div class="mission-actions">
+          <button class="btn btn-secondary" onclick="goToMap()">🗺️ Mapa</button>
+          <button class="btn btn-primary" id="btn-next" onclick="nextStep()" style="display:none;">Próximo →</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- TELA: Level Up -->
+    <div id="screen-levelup" class="screen">
+      <div class="levelup-card">
+        <div class="trophy">🎉</div>
+        <h2 id="levelup-title">Estágio Concluído!</h2>
+        <p id="levelup-subtitle">Você completou todas as missões deste estágio.</p>
+        <div class="badge-earned" id="badge-earned-box">
+          <span class="badge-icon" id="badge-icon">🥉</span>
+          <div class="badge-earned-info">
+            <h4 id="badge-name">Badge Conquistado</h4>
+            <p id="badge-desc">Descrição do badge</p>
+          </div>
+        </div>
+        <div id="levelup-next-info" style="margin-bottom:24px;padding:16px;background:var(--bg);border-radius:10px;font-size:14px;color:var(--muted);"></div>
+        <button class="btn btn-primary" onclick="continueAfterLevelUp()">Continuar 🚀</button>
+      </div>
+    </div>
+
+    <!-- TELA: Fim de Jogo (vitória) -->
+    <div id="screen-final" class="screen">
+      <div class="final-card">
+        <div class="trophy">🏆</div>
+        <h2 id="final-name">Parabéns, Colaborador!</h2>
+        <p>Você completou todas as missões e se tornou um <strong>Mestre CIPA DATAPREV</strong>!</p>
+        <div class="final-stats">
+          <div class="final-stat">
+            <div class="value" id="final-xp">0</div>
+            <div class="label">XP Total</div>
+          </div>
+          <div class="final-stat">
+            <div class="value" id="final-missions">0</div>
+            <div class="label">Missões</div>
+          </div>
+          <div class="final-stat">
+            <div class="value" id="final-badges">0</div>
+            <div class="label">Badges</div>
+          </div>
+        </div>
+        <div class="badges-collection" id="final-badges-list"></div>
+        <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;">
+          <button class="btn btn-secondary" onclick="restartGame()">🔄 Jogar Novamente</button>
+          <a href="index.html" class="btn btn-outline">← Voltar ao Portal</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- TELA: Game Over -->
+    <div id="screen-gameover" class="screen">
+      <div class="gameover-card">
+        <div class="icon">💔</div>
+        <h2>Sem Vidas Restantes</h2>
+        <p>Não se preocupe! Segurança se aprende com a prática. Tente novamente e conquiste todos os badges!</p>
+        <div style="background:var(--bg);border-radius:10px;padding:16px;margin-bottom:24px;font-size:14px;">
+          <strong>Pontuação alcançada:</strong> <span id="gameover-points" style="color:var(--accent);font-weight:700;">0 XP</span>
+        </div>
+        <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;">
+          <button class="btn btn-primary" onclick="restartGame()">🔄 Tentar Novamente</button>
+          <a href="index.html" class="btn btn-secondary">← Portal CIPA</a>
+        </div>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<script src="data.js"></script>
+<script src="game.js"></script>
+<script>
+  const LETTERS = ['A', 'B', 'C', 'D'];
+
+  function showScreen(id) {
+    document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+    document.getElementById('screen-' + id).classList.add('active');
+  }
+
+  function updateHUD() {
+    const s = Game.state;
+    document.getElementById('hud-lives').textContent = '❤️'.repeat(s.lives) + (s.lives === 0 ? '💔' : '');
+    document.getElementById('hud-points').textContent = `⭐ ${s.points} XP`;
+  }
+
+  function startGame() {
+    const name = document.getElementById('player-name-input').value.trim();
+    if (!name) { alert('Por favor, informe seu nome para começar!'); return; }
+    Game.load();
+    // If saved game exists for same name, resume; else reset
+    if (Game.state.playerName !== name) {
+      Game.reset();
+      Game.state.playerName = name;
+      Game.save();
+    }
+    updateHUD();
+    renderMap();
+    showScreen('map');
+  }
+
+  function renderMap() {
+    const s = Game.state;
+    document.getElementById('map-player-name').textContent = s.playerName;
+    const curLevel = GAME_DATA.levels[s.currentLevel];
+    document.getElementById('map-player-level').textContent = `Estágio ${s.currentLevel + 1} · ${curLevel.title}`;
+    const pct = Game.getProgress();
+    document.getElementById('map-progress-pct').textContent = pct + '%';
+    document.getElementById('map-progress-fill').style.width = pct + '%';
+    document.getElementById('map-points').textContent = s.points + ' XP';
+    document.getElementById('map-lives').textContent = '❤️'.repeat(s.lives);
+
+    const container = document.getElementById('levels-map');
+    container.innerHTML = '';
+
+    GAME_DATA.levels.forEach((level, idx) => {
+      const canAccess = Game.canAccessLevel(idx);
+      const isComplete = Game.isLevelComplete(idx);
+      const isCurrent = idx === s.currentLevel;
+
+      const card = document.createElement('div');
+      card.className = `level-card ${!canAccess ? 'locked' : ''} ${isComplete ? 'completed' : ''} ${isCurrent && !isComplete ? 'current' : ''}`;
+      if (canAccess) card.onclick = () => startLevel(idx);
+
+      const totalXP = level.missions.reduce((t, m) => t + m.xp, 0);
+      const dots = level.missions.map(m =>
+        `<div class="mission-dot ${s.completedMissions.has(m.id) ? 'done' : ''}"></div>`
+      ).join('');
+
+      card.innerHTML = `
+        <div class="level-icon" style="background:${level.color}">${level.icon}</div>
+        <div class="level-info">
+          <h3>${level.title}</h3>
+          <p>${level.subtitle}</p>
+          <div class="level-missions">${dots}</div>
+        </div>
+        <div>
+          <div class="level-xp"><strong>${totalXP} XP</strong><br>disponíveis</div>
+          ${!canAccess ? `<div style="font-size:11px;color:var(--muted);margin-top:4px;">Requer ${level.minPoints} XP</div>` : ''}
+        </div>
+        <div class="level-status">${isComplete ? '✅' : !canAccess ? '🔒' : isCurrent ? '▶️' : '⭕'}</div>
+      `;
+      container.appendChild(card);
+    });
+  }
+
+  function startLevel(levelIdx) {
+    Game.state.currentLevel = levelIdx;
+    // Find first incomplete mission
+    const level = GAME_DATA.levels[levelIdx];
+    const firstIncomplete = level.missions.findIndex(m => !Game.state.completedMissions.has(m.id));
+    Game.state.currentMission = firstIncomplete >= 0 ? firstIncomplete : 0;
+    Game.state.answered = false;
+    Game.save();
+    renderMission();
+    showScreen('mission');
+  }
+
+  function renderMission() {
+    const level = Game.getCurrentLevel();
+    const mission = Game.getCurrentMission();
+    if (!mission) return;
+
+    document.getElementById('mission-level-name').textContent = level.title;
+    document.getElementById('mission-title').textContent = mission.title;
+    document.getElementById('mission-xp-badge').textContent = `+${mission.xp} XP`;
+
+    const typeBadge = document.getElementById('mission-type-badge');
+    if (mission.type === 'quiz') {
+      typeBadge.className = 'mission-type-badge type-quiz';
+      typeBadge.textContent = '📝 Quiz';
+    } else {
+      typeBadge.className = 'mission-type-badge type-scenario';
+      typeBadge.textContent = '🎭 Cenário';
+    }
+
+    document.getElementById('mission-question').textContent = mission.question;
+
+    // Progress dots
+    const dotsEl = document.getElementById('mission-progress-dots');
+    dotsEl.innerHTML = level.missions.map((m, i) => {
+      const done = Game.state.completedMissions.has(m.id);
+      const current = i === Game.state.currentMission;
+      return `<div class="mission-step ${done ? 'done' : current ? 'current' : ''}"></div>`;
+    }).join('');
+
+    // Options
+    const grid = document.getElementById('options-grid');
+    grid.innerHTML = '';
+    mission.options.forEach((opt, i) => {
+      const btn = document.createElement('button');
+      btn.className = 'option-btn';
+      btn.innerHTML = `<span class="opt-letter">${LETTERS[i]}</span>${opt}`;
+      btn.onclick = () => selectAnswer(i);
+      grid.appendChild(btn);
+    });
+
+    // Reset feedback
+    const fb = document.getElementById('feedback-box');
+    fb.className = 'feedback-box';
+    document.getElementById('btn-next').style.display = 'none';
+    Game.state.answered = false;
+  }
+
+  function selectAnswer(idx) {
+    if (Game.state.answered) return;
+    const result = Game.answer(idx);
+    if (!result) return;
+
+    updateHUD();
+
+    const buttons = document.querySelectorAll('.option-btn');
+    const mission = Game.getCurrentMission();
+    buttons.forEach((btn, i) => {
+      btn.disabled = true;
+      if (i === mission.correct) btn.classList.add('correct');
+      else if (i === idx && !result.correct) btn.classList.add('wrong');
+    });
+
+    const fb = document.getElementById('feedback-box');
+    fb.className = `feedback-box show ${result.correct ? 'correct-fb' : 'wrong-fb'}`;
+    document.getElementById('feedback-icon').textContent = result.correct ? '✅' : '❌';
+    document.getElementById('feedback-text').innerHTML = result.correct
+      ? `<strong>Correto! +${result.xp} XP</strong><br>${result.explanation}`
+      : `<strong>Resposta incorreta. -1 vida</strong><br>${result.explanation}`;
+
+    document.getElementById('btn-next').style.display = 'inline-flex';
+
+    if (Game.state.lives === 0) {
+      setTimeout(() => {
+        document.getElementById('gameover-points').textContent = Game.state.points + ' XP';
+        showScreen('gameover');
+      }, 2000);
+    }
+  }
+
+  function nextStep() {
+    const result = Game.nextMission();
+    if (result === 'mission') {
+      renderMission();
+    } else if (result === 'levelup') {
+      showLevelUp(true);
+    } else {
+      showLevelUp(false);
+    }
+  }
+
+  function showLevelUp(advanced) {
+    const prevLevelIdx = advanced ? Game.state.currentLevel - 1 : Game.state.currentLevel;
+    const level = GAME_DATA.levels[prevLevelIdx];
+    const badge = level.badge;
+
+    document.getElementById('levelup-title').textContent = advanced ? '🎉 Novo Estágio Desbloqueado!' : '✅ Estágio Concluído!';
+    document.getElementById('levelup-subtitle').textContent = `Você completou todas as missões de "${level.title}"!`;
+    document.getElementById('badge-icon').textContent = badge.icon;
+    document.getElementById('badge-name').textContent = badge.name;
+    document.getElementById('badge-desc').textContent = badge.desc;
+
+    const nextInfo = document.getElementById('levelup-next-info');
+    if (advanced && Game.state.currentLevel < GAME_DATA.levels.length) {
+      const nextLevel = GAME_DATA.levels[Game.state.currentLevel];
+      nextInfo.innerHTML = `🚀 Próximo estágio desbloqueado: <strong>${nextLevel.title}</strong> — ${nextLevel.subtitle}`;
+    } else if (!advanced && Game.state.currentLevel === GAME_DATA.levels.length - 1 && Game.isLevelComplete(Game.state.currentLevel)) {
+      nextInfo.innerHTML = `🏆 Você completou <strong>todos os estágios</strong>! Clique para ver seu resultado final.`;
+    } else {
+      nextInfo.innerHTML = `Continue acumulando XP para desbloquear o próximo estágio!`;
+    }
+
+    showScreen('levelup');
+  }
+
+  function continueAfterLevelUp() {
+    // Check if all levels complete
+    const allComplete = GAME_DATA.levels.every((_, i) => Game.isLevelComplete(i));
+    if (allComplete) {
+      showFinal();
+    } else {
+      renderMap();
+      showScreen('map');
+    }
+  }
+
+  function showFinal() {
+    const s = Game.state;
+    document.getElementById('final-name').textContent = `Parabéns, ${s.playerName}!`;
+    document.getElementById('final-xp').textContent = s.points;
+    document.getElementById('final-missions').textContent = s.completedMissions.size;
+    document.getElementById('final-badges').textContent = s.badges.length;
+
+    const badgesList = document.getElementById('final-badges-list');
+    badgesList.innerHTML = s.badges.map(name => {
+      const level = GAME_DATA.levels.find(l => l.badge.name === name);
+      return `<div class="badge-item">${level ? level.badge.icon : '🏅'} ${name}</div>`;
+    }).join('');
+
+    showScreen('final');
+  }
+
+  function goToMap() {
+    renderMap();
+    showScreen('map');
+  }
+
+  function restartGame() {
+    Game.reset();
+    document.getElementById('player-name-input').value = '';
+    updateHUD();
+    showScreen('welcome');
+  }
+
+  // Init
+  Game.load();
+  if (Game.state.playerName) {
+    updateHUD();
+    renderMap();
+    showScreen('map');
+  }
+</script>
+</body>
+</html>
